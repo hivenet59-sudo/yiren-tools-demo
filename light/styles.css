@@ -70,4 +70,4 @@
 
 .stage-controls .tiny { color: rgba(0,0,0,.45); }
 
-.stage video + .light { opacity: 0.18; }
+.stage video:not(.hide) + .light { opacity: 0.18; }
