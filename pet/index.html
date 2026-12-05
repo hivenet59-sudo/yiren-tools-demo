@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>毛孩子健康本 · 疫苗驱虫体重花费</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">PET HEALTH, NO ADS</div>
+        <h1>毛孩子健康本</h1>
+        <p class="sub">疫苗、驱虫、体重、花费，一个页面记完。<br>纯记录，无社区、无广告、不上传。</p>
+      </div>
+      <button class="pro-link" id="proBtn">解锁 Pro</button>
+    </header>
+
+    <section class="card">
+      <div class="row between">
+        <div class="pets" id="petChips"></div>
+        <button class="btn small ghost" id="addPetBtn">添加宠物</button>
+      </div>
+      <div class="row hide" id="petForm" style="margin-top:12px">
+        <input type="text" id="petName" placeholder="名字" style="max-width:120px">
+        <select id="petSpecies" style="max-width:120px">
+          <option>猫</option><option>狗</option><option>其他</option>
+        </select>
+        <input type="date" id="petBirthday" class="grow">
+        <button class="btn small sage" id="savePetBtn">保存</button>
+      </div>
+      <div class="locked hide" id="petLocked">免费版 1 只宠物；Pro 可以记录多只。</div>
+    </section>
+
+    <section class="card hide" id="petPanel">
+      <div class="row between">
+        <div>
+          <h2 style="margin:0 0 4px" id="petTitle">—</h2>
+          <p class="tiny" id="petMeta"></p>
+        </div>
+        <div class="weight-big"><span id="petWeight">—</span><small> kg</small></div>
+      </div>
+      <div class="due-row">
+        <div class="due"><span class="tiny">下次疫苗</span><strong id="vaccineDue">未记录</strong></div>
+        <div class="due"><span class="tiny">下次驱虫</span><strong id="dewormDue">未记录</strong></div>
+        <div class="due"><span class="tiny">本月花费</span><strong id="monthCost">0</strong></div>
+      </div>
+    </section>
+
+    <section class="card hide" id="weightCard">
+      <h2>体重</h2>
+      <div class="row">
+        <input type="number" id="weightKg" step="0.1" min="0" placeholder="kg" style="max-width:110px">
+        <input type="date" id="weightDate" class="grow">
+        <button class="btn small sage" id="addWeightBtn">记录</button>
+      </div>
+      <div id="weightList" class="list"></div>
+    </section>
+
+    <section class="card hide" id="vaccineCard">
+      <h2>疫苗</h2>
+      <div class="row wrap">
+        <input type="text" id="vaccineName" placeholder="疫苗名称" class="grow">
+        <input type="date" id="vaccineDate" title="接种日期">
+        <input type="date" id="vaccineNext" title="下次日期">
+        <button class="btn small sage" id="addVaccineBtn">添加</button>
+      </div>
+      <div id="vaccineList" class="list"></div>
+    </section>
+
+    <section class="card hide" id="dewormCard">
+      <h2>驱虫</h2>
+      <div class="row wrap">
+        <input type="date" id="dewormDate" title="本次日期">
+        <input type="date" id="dewormNext" title="下次日期">
+        <button class="btn small sage" id="addDewormBtn">添加</button>
+      </div>
+      <div id="dewormList" class="list"></div>
+    </section>
+
+    <section class="card hide" id="expenseCard">
+      <h2>花费</h2>
+      <div class="row wrap">
+        <input type="text" id="expenseItem" placeholder="项目，例如：猫粮" class="grow">
+        <input type="number" id="expenseAmount" placeholder="金额" style="max-width:110px">
+        <input type="date" id="expenseDate">
+        <button class="btn small sage" id="addExpenseBtn">添加</button>
+      </div>
+      <div id="expenseList" class="list"></div>
+    </section>
+
+    <section class="card hide" id="dataCard">
+      <div class="row between">
+        <h2 style="margin:0">备份</h2>
+        <span class="tiny" id="dataHint">数据只在当前浏览器</span>
+      </div>
+      <div class="row wrap" style="margin-top:10px">
+        <button class="btn small ghost" id="exportBtn">导出 JSON（Pro）</button>
+        <label class="btn small ghost" for="importFile">导入 JSON（Pro）</label>
+        <input type="file" id="importFile" accept="application/json" hidden>
+      </div>
+    </section>
+
+    <p class="footer">
+      记录不能替代兽医诊断；疫苗/驱虫时间请以兽医建议为准。<br>
+      所有数据存在本机浏览器。
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>毛孩子健康本 Pro</h2>
+      <p class="muted">多只宠物、完整历史、导出/导入备份。9.9 元买断，不续费。</p>
+      <input type="text" id="licenseInput" placeholder="PET-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

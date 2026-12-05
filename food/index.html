@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>今天还能吃多少 · 轻量饮食记录</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">EAT WITHOUT GUESSING</div>
+        <h1>今天还能吃多少</h1>
+        <p class="sub">不用查半天热量。选食物、填克数，<br>直接看今天还剩多少额度。</p>
+      </div>
+      <button class="pro-link" id="proBtn">解锁 Pro</button>
+    </header>
+
+    <section class="card today-card">
+      <div class="ring" id="ring"><div><strong id="remaining">0</strong><small>还能吃</small></div></div>
+      <div class="grow">
+        <div class="row between" style="margin-bottom:6px">
+          <span class="tiny">今日已摄入</span>
+          <strong id="eaten" style="font-size:20px">0</strong>
+        </div>
+        <div class="row between" style="margin-bottom:6px">
+          <span class="tiny">目标</span>
+          <input type="number" id="target" min="800" max="4000" step="50" style="width:96px;padding:7px 9px;text-align:right">
+        </div>
+        <div class="macro-row" id="macros"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>记一笔</h2>
+      <div class="row">
+        <input type="text" id="foodSearch" list="foodList" placeholder="搜索食物，例如：米饭" class="grow">
+        <datalist id="foodList"></datalist>
+      </div>
+      <div class="row" style="margin-top:9px">
+        <label class="field grow" style="margin:0"><span>克数 / 份量</span><input type="number" id="foodGrams" min="1" value="100"></label>
+        <label class="field grow" style="margin:0"><span>餐次</span>
+          <select id="foodMeal">
+            <option>早餐</option><option>午餐</option><option>晚餐</option><option>加餐</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn primary" id="addFoodBtn" style="margin-top:10px">记进去</button>
+      <p class="tiny" id="foodHint" style="margin-top:6px">食物库约 60 种常见中餐；热量为估算值。</p>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2 style="margin:0">今天吃了什么</h2>
+        <span class="tiny" id="mealHint"></span>
+      </div>
+      <div id="entries" style="margin-top:8px"></div>
+    </section>
+
+    <section class="card">
+      <h2>16:8 轻断食</h2>
+      <div class="row between">
+        <div>
+          <div class="fast-clock" id="fastClock">未开始</div>
+          <p class="tiny" id="fastHint">开始后 16 小时不吃东西，只喝水/黑咖啡。</p>
+        </div>
+        <button class="btn small sage" id="fastBtn">开始</button>
+      </div>
+      <div class="locked hide" id="fastLocked">轻断食计时是 Pro 功能；不适合未成年人、孕期或有进食障碍史的人。</div>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2 style="margin:0">体重</h2>
+        <button class="btn small ghost" id="addWeightBtn">记录</button>
+      </div>
+      <div id="weightList" style="margin-top:8px"></div>
+      <div class="locked hide" id="weightLocked">体重记录和趋势是 Pro 功能。</div>
+    </section>
+
+    <section class="card">
+      <h2>最近 7 天</h2>
+      <div class="week-bars" id="weekBars"></div>
+      <p class="tiny" id="weekHint"></p>
+    </section>
+
+    <p class="footer">
+      热量是估算，不构成营养或医疗建议。<br>
+      不要为了数字长期挨饿；有进食障碍史请先咨询医生。
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>饮食记录 Pro</h2>
+      <p class="muted">体重曲线、16:8 计时、全部历史记录。19.9 元买断，不续费。</p>
+      <input type="text" id="licenseInput" placeholder="FOOD-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

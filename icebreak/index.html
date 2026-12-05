@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>低压力开场 · 不用硬聊</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">LOW-PRESSURE OPENERS</div>
+        <h1>低压力开场</h1>
+        <p class="sub">不教你油嘴滑舌。只给一句自然、能接得住的话，<br>和对方回复变短时的退路。</p>
+      </div>
+      <button class="pro-link" id="proBtn">解锁 Pro</button>
+    </header>
+
+    <section class="card">
+      <h2>是什么场景</h2>
+      <div class="chips" id="scenarios"></div>
+      <label class="field" style="margin-top:12px"><span>对方的名字 / 称呼（可选）</span><input type="text" id="nameInput" maxlength="12" placeholder="例如：小林"></label>
+      <label class="field"><span>你们可能有的共同点（可选）</span><input type="text" id="interestInput" maxlength="20" placeholder="例如：咖啡、跑步、同一场考试"></label>
+      <button class="btn primary" id="generateBtn">给我三句开场</button>
+      <p class="tiny" id="quotaHint" style="margin-top:8px"></p>
+    </section>
+
+    <section class="card hide" id="linesCard">
+      <div class="row between">
+        <h2 style="margin:0">可以这样说</h2>
+        <button class="btn small ghost" id="againBtn">换一批</button>
+      </div>
+      <div id="lines" style="margin-top:6px"></div>
+    </section>
+
+    <section class="card">
+      <h2>对方回了，怎么接</h2>
+      <div class="chips" id="replyTypes"></div>
+      <div id="replyAdvice" class="advice"></div>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2 style="margin:0">收藏的话</h2>
+        <span class="tiny" id="favCount"></span>
+      </div>
+      <div id="favorites" style="margin-top:8px"></div>
+      <div class="locked hide" id="favLocked">收藏是 Pro 功能；免费版可以复制带走。</div>
+    </section>
+
+    <p class="footer">
+      社恐不是缺点，不想聊也完全可以结束。<br>
+      遇到不舒服的搭话，直接走开、不回复，都是你的权利。
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>低压力开场 Pro</h2>
+      <p class="muted">不限次数生成、收藏话术、更多场景。9.9 元买断，不续费。</p>
+      <input type="text" id="licenseInput" placeholder="ICE-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

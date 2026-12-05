@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小工具铺子 · 一个人也能用得上</title>
+  <link rel="icon" href="shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/base.css">
+  <style>
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .tool {
+      display: block; text-decoration: none; color: inherit; background: var(--card);
+      border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+      box-shadow: var(--shadow); transition: 0.2s;
+    }
+    .tool:hover { transform: translateY(-2px); border-color: #d8c7ae; }
+    .tool .price { font-size: 12px; color: var(--accent); margin-top: 8px; }
+    .tool h2 { font-size: 16px; margin: 0 0 6px; }
+    .tool p { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 0; }
+    .bundle { background: #fdf7ed; border: 1px dashed #e0c7a6; border-radius: 16px; padding: 16px; margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">SMALL TOOLS, SOLD SEPARATELY</div>
+      <h1>小工具铺子</h1>
+      <p class="sub">每个都能单独卖，也可以打包。<br>全部本地运行，不上传数据，不依赖账号。</p>
+    </header>
+
+    <div class="bundle">
+      <strong>免费试用版</strong>
+      <p class="tiny">16 个工具的免费功能可直接使用；Pro 功能与授权码不随公开版提供，购买后私发完整包。</p>
+    </div>
+
+    <div class="grid">
+      <a class="tool" href="cooling/">
+        <h2>消费冷静期</h2>
+        <p>想买的东西先放 24 小时，时间到了再决定。记录省下多少钱。</p>
+        <div class="price">6.9 元买断 · COOL</div>
+      </a>
+      <a class="tool" href="resume/">
+        <h2>简历体检</h2>
+        <p>粘贴简历，检查结构、量化、动词、JD 关键词。本地处理，不上传。</p>
+        <div class="price">9.9 元买断 · RESUME</div>
+      </a>
+      <a class="tool" href="sleep/">
+        <h2>睡前混音</h2>
+        <p>雨声、棕噪音、风扇、海浪、暖 pad，自己调音量，设整夜定时。</p>
+        <div class="price">9.9 元买断 · SLEEP</div>
+      </a>
+      <a class="tool" href="ritual/">
+        <h2>三十秒仪式</h2>
+        <p>电子木鱼、捏泡泡、4-7-8 呼吸、愿望墙。把一分钟还给自己。</p>
+        <div class="price">6.9 元买断 · RITUAL</div>
+      </a>
+      <a class="tool" href="unstick/">
+        <h2>先做两分钟</h2>
+        <p>一句话拆成三步，第一步两分钟内能做完，带启动计时。</p>
+        <div class="price">19.9 元买断 · UNSTICK</div>
+      </a>
+      <a class="tool" href="food/">
+        <h2>今天还能吃多少</h2>
+        <p>常见食物热量库、剩余额度、16:8 计时、体重记录。</p>
+        <div class="price">19.9 元买断 · FOOD</div>
+      </a>
+      <a class="tool" href="icebreak/">
+        <h2>低压力开场</h2>
+        <p>社恐场景化开场白 + 对方回复变短时的接话卡片。</p>
+        <div class="price">9.9 元买断 · ICE</div>
+      </a>
+      <a class="tool" href="bosskey/">
+        <h2>老板键</h2>
+        <p>播放本地视频，一键切成 Excel / Word / 代码 / 邮件界面。</p>
+        <div class="price">9.9 元买断 · BOSS</div>
+      </a>
+      <a class="tool" href="light/">
+        <h2>随身补光</h2>
+        <p>把手机/电脑屏幕变成补光灯，选色温、调亮度、构图线、定时关闭。</p>
+        <div class="price">9.9 元买断 · LIGHT</div>
+      </a>
+      <a class="tool" href="elder/">
+        <h2>安心本</h2>
+        <p>给爸妈用的大字版：吃药提醒、报平安、家人电话、语音播报。</p>
+        <div class="price">19.9 元买断 · ELDER</div>
+      </a>
+      <a class="tool" href="idphoto/">
+        <h2>证件照排版</h2>
+        <p>上传照片，裁 1 寸/2 寸/签证照，一键排 6 寸相纸直接打印。</p>
+        <div class="price">19.9 元买断 · IDPHOTO</div>
+      </a>
+      <a class="tool" href="pet/">
+        <h2>毛孩子健康本</h2>
+        <p>疫苗、驱虫、体重、花费，一个页面记全，到点提醒。</p>
+        <div class="price">19.9 元买断 · PET</div>
+      </a>
+      <a class="tool" href="citywalk/">
+        <h2>今天去哪</h2>
+        <p>把收藏的地点记下来，周末随机抽一个，不再做攻略做到放弃。</p>
+        <div class="price">9.9 元买断 · CITY</div>
+      </a>
+      <a class="tool" href="trip/">
+        <h2>攻略变行程</h2>
+        <p>粘贴小红书/备忘录攻略，自动提取地点，按天排好并导出。</p>
+        <div class="price">19.9 元买断 · TRIP</div>
+      </a>
+      <a class="tool" href="baby/">
+        <h2>宝宝喂养记录</h2>
+        <p>亲喂计时、瓶喂奶量、睡眠、尿布、身高体重，一眼看懂今天。</p>
+        <div class="price">19.9 元买断 · BABY</div>
+      </a>
+      <a class="tool" href="idle/">
+        <h2>闲置发布卡</h2>
+        <p>宝宝闲置拍张照，填几行信息，生成能直接发的转让卡和文案。</p>
+        <div class="price">9.9 元买断 · IDLE</div>
+      </a>
+    </div>
+
+    <p class="footer">
+      这些工具是自我管理/效率类产品，不提供医疗、心理或法律建议。<br>
+      所有数据存在浏览器本地，换设备不同步。
+    </p>
+  </div>
+</body>
+</html>

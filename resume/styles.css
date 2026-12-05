@@ -1,0 +1,78 @@
+.score-card {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.score-ring {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) 0deg, var(--accent-soft) 0deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.score-ring > div {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--card);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+}
+
+.score-ring strong { font-family: "Songti SC", "STSong", Georgia, serif; font-size: 34px; }
+
+.score-ring small { font-size: 12px; color: var(--muted); }
+
+.dims { margin-top: 10px; display: grid; gap: 7px; }
+
+.dim { display: grid; grid-template-columns: 64px 1fr 34px; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+
+.dim-bar { height: 6px; background: #efe7d9; border-radius: 999px; overflow: hidden; }
+
+.dim-bar > i { display: block; height: 100%; background: var(--sage); border-radius: 999px; }
+
+.dim-bar.low > i { background: var(--accent); }
+
+.issue {
+  display: flex;
+  gap: 10px;
+  padding: 11px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.issue:first-child { border-top: 0; }
+
+.issue .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-top: 6px; flex: none; }
+
+.issue .dot.info { background: var(--sage); }
+
+.issue .body { flex: 1; }
+
+.issue .title { font-size: 14px; margin-bottom: 3px; }
+
+.issue .advice { font-size: 12px; color: #5f5a50; line-height: 1.65; }
+
+.rewrite { padding: 12px 0; border-top: 1px dashed var(--line); }
+
+.rewrite:first-child { border-top: 0; }
+
+.rewrite .old { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 6px; }
+
+.rewrite .new { font-size: 13px; background: var(--sage-soft); border-radius: 10px; padding: 10px 12px; line-height: 1.65; }
+
+.verdict-good { color: var(--sage); }
+.verdict-mid { color: var(--accent); }
+.verdict-low { color: var(--danger); }
+
+@media (max-width: 480px) {
+  .score-card { flex-direction: column; align-items: flex-start; }
+  .score-ring { width: 96px; height: 96px; }
+  .score-ring > div { width: 76px; height: 76px; }
+}

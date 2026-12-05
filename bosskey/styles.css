@@ -1,0 +1,123 @@
+.file-drop {
+  display: block;
+  border: 1px dashed #d8cdb8;
+  background: #fcf8f0;
+  border-radius: 14px;
+  padding: 24px 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.file-drop strong { display: block; font-size: 15px; margin-bottom: 4px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chips button {
+  border: 1px solid var(--line);
+  background: #fffdf8;
+  border-radius: 999px;
+  padding: 8px 13px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chips button.active { background: var(--accent-soft); border-color: var(--accent); color: #8c4526; }
+.chips button:disabled { opacity: 0.45; cursor: default; }
+
+.key-hint {
+  display: inline-block;
+  border: 1px solid #cfc4b0;
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-family: Consolas, monospace;
+  font-size: 15px;
+  background: #fbf7ef;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  background: #0c0e12;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0c0e12;
+}
+
+.fake {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  overflow: auto;
+  color: #1f2329;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+.restore {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.28);
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  z-index: 5;
+}
+
+.exit {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 11px;
+  padding: 5px 10px;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.stage-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+/* fake excel */
+.fake .ribbon { background: #217346; color: #fff; padding: 7px 14px; font-size: 12px; display: flex; gap: 16px; }
+.fake .titlebar { background: #f3f2f1; border-bottom: 1px solid #d9d9d9; padding: 6px 14px; font-size: 12px; color: #444; }
+.fake table { border-collapse: collapse; width: 100%; font-size: 12px; }
+.fake th, .fake td { border: 1px solid #d9d9d9; padding: 6px 9px; text-align: left; white-space: nowrap; }
+.fake th { background: #f3f2f1; font-weight: 600; }
+.fake td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* fake word */
+.fake .word-page { max-width: 760px; margin: 28px auto; padding: 40px 48px; box-shadow: 0 0 0 1px #ddd; min-height: 80vh; }
+.fake .word-page h1 { font-family: SimSun, serif; font-size: 24px; text-align: center; margin-bottom: 26px; }
+.fake .word-page p { font-family: SimSun, serif; font-size: 14px; line-height: 1.9; text-indent: 2em; color: #222; }
+
+/* fake code */
+.fake.code { background: #1e1e1e; color: #d4d4d4; font-family: Consolas, "Courier New", monospace; font-size: 13px; padding: 20px 26px; line-height: 1.7; }
+.fake.code .ln { color: #6a9955; margin-right: 16px; }
+.fake.code .kw { color: #569cd6; }
+.fake.code .str { color: #ce9178; }
+
+/* fake mail */
+.fake .mail-head { border-bottom: 1px solid #e5e5e5; padding: 16px 22px; font-size: 13px; }
+.fake .mail-head h2 { font-size: 17px; margin: 0 0 8px; }
+.fake .mail-body { padding: 22px; font-size: 14px; line-height: 1.9; max-width: 720px; }

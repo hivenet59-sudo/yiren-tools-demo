@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>安心本 · 爸妈的大字提醒</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap" id="app">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">BIG WORDS, SMALL WORRIES</div>
+        <h1>安心本</h1>
+        <p class="sub">给爸妈用的大字版：吃药、报平安、找家人。<br>子女帮忙设置好，添加到桌面即可。</p>
+      </div>
+      <button class="pro-link" id="proBtn">解锁 Pro</button>
+    </header>
+
+    <section class="card checkin-card">
+      <div class="checkin-status" id="checkinStatus">今天还没报平安</div>
+      <button class="huge-btn" id="checkinBtn">我今天很好</button>
+      <p class="big-note" id="checkinNote"></p>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2 style="margin:0">今天的药</h2>
+        <button class="btn small ghost" id="speakBtn">语音念一遍</button>
+      </div>
+      <div id="medList" class="med-list"></div>
+      <div id="medEmpty" class="empty">还没有添加药品。</div>
+    </section>
+
+    <section class="card">
+      <h2>添加药品</h2>
+      <label class="field"><span>药名</span><input type="text" id="medName" placeholder="例如：降压药"></label>
+      <div class="row">
+        <label class="field grow"><span>用量</span><input type="text" id="medDose" placeholder="例如：1 片"></label>
+        <label class="field grow"><span>时间</span>
+          <select id="medSlot">
+            <option value="早上">早上（8:00）</option>
+            <option value="中午">中午（12:00）</option>
+            <option value="晚上">晚上（18:00）</option>
+            <option value="睡前">睡前（21:30）</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn primary" id="addMedBtn">添加</button>
+      <div class="locked hide" id="medLocked">免费版最多 2 种药；Pro 不限，并能查看历史记录。</div>
+    </section>
+
+    <section class="card">
+      <h2>家人电话</h2>
+      <div id="contactList"></div>
+      <div class="row" style="margin-top:10px">
+        <input type="text" id="contactName" placeholder="称呼" style="max-width:110px">
+        <input type="text" id="contactPhone" placeholder="电话" class="grow">
+        <button class="btn small sage" id="addContactBtn">添加</button>
+      </div>
+      <div class="locked hide" id="contactLocked">免费版 1 位家人；Pro 不限。</div>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2 style="margin:0">提醒设置</h2>
+        <button class="btn small ghost" id="notifyBtn">开启到点提醒</button>
+      </div>
+      <p class="big-note" id="notifyNote">到点提醒需要网页保持打开；手机锁屏后可能收不到。</p>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2 style="margin:0">最近报平安</h2>
+        <button class="btn small ghost" id="speakStatusBtn">念给家人听</button>
+      </div>
+      <div id="history" class="history"></div>
+      <div class="locked hide" id="historyLocked">历史记录是 Pro 功能。</div>
+    </section>
+
+    <p class="footer">
+      安心本是提醒工具，不能替代吃药、看医生或紧急救助。<br>
+      身体不舒服请立即联系家人或拨打 120。
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>安心本 Pro</h2>
+      <p class="muted">不限药品和家人、历史记录、导出记录。9.9 元买断，不续费。</p>
+      <input type="text" id="licenseInput" placeholder="ELDER-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

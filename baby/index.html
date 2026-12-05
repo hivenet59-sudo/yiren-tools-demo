@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宝宝喂养记录 · 一眼看懂今天</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">BABY LOG</div>
+        <h1>宝宝喂养记录</h1>
+        <input type="text" id="babyName" class="name-input" placeholder="宝宝小名" maxlength="12">
+      </div>
+      <button class="pro-link" id="proBtn">解锁 Pro</button>
+    </header>
+
+    <section class="card timer-card">
+      <div class="row between">
+        <span class="tiny" id="timerLabel">正在计时</span>
+        <span class="tiny hide" id="timerSide"></span>
+      </div>
+      <div class="timer" id="timerDisplay">00:00</div>
+      <div class="row wrap hide" id="timerRunning">
+        <button class="btn primary grow" id="stopTimerBtn">停止并保存</button>
+        <button class="btn small ghost" id="cancelTimerBtn">取消</button>
+      </div>
+      <div class="row wrap" id="timerIdle">
+        <button class="btn sage grow" data-start="nurse" data-side="左">亲喂 左</button>
+        <button class="btn sage grow" data-start="nurse" data-side="右">亲喂 右</button>
+        <button class="btn sage grow" data-start="sleep">睡眠</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>快速记一笔</h2>
+      <div class="row wrap">
+        <input type="number" id="bottleMl" placeholder="奶量 ml" min="1" max="500" style="max-width:110px">
+        <button class="btn small sage" id="bottleBtn">记瓶喂</button>
+        <span class="divider"></span>
+        <button class="btn small ghost" data-diaper="尿">尿布 · 尿</button>
+        <button class="btn small ghost" data-diaper="便">尿布 · 便</button>
+      </div>
+      <div class="row wrap" style="margin-top:10px">
+        <input type="number" id="weight" placeholder="体重 kg" step="0.01" min="0.5" max="40" style="max-width:100px">
+        <input type="number" id="height" placeholder="身高 cm" step="0.1" min="20" max="150" style="max-width:100px">
+        <button class="btn small ghost" id="growthBtn">记身高体重</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="row between" style="margin:4px 2px 10px">
+        <h2 style="margin:0;font-size:15px">今天</h2>
+        <span class="tiny" id="todayHint"></span>
+      </div>
+      <div class="summary">
+        <div class="stat"><b id="sumNurse">0<small>分</small></b><span>亲喂</span></div>
+        <div class="stat"><b id="sumBottle">0<small>ml</small></b><span>瓶喂</span></div>
+        <div class="stat"><b id="sumSleep">0<small>分</small></b><span>睡眠</span></div>
+        <div class="stat"><b id="sumDiaper">0<small>次</small></b><span>尿布</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="row between" style="margin:14px 2px 10px">
+        <h2 style="margin:0;font-size:15px">记录</h2>
+        <span class="row"><span class="tiny" id="historyHint"></span><button class="btn small ghost" id="exportBtn">导出</button></span>
+      </div>
+      <div id="events"></div>
+      <div class="locked hide" id="historyLocked">免费版保留最近 7 天记录；Pro 不限时长，并能导出 CSV。</div>
+    </section>
+
+    <p class="footer">
+      记录仅供家庭照护参考，不能替代医生判断。<br>
+      喂养量、睡眠异常时请咨询儿科医生。
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>喂养记录 Pro</h2>
+      <p class="muted">永久保留记录、导出 CSV。19.9 元买断，不续费。</p>
+      <input type="text" id="licenseInput" placeholder="BABY-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.stat-card span {
+  font-family: "Songti SC", "STSong", Georgia, serif;
+  font-size: 26px;
+  display: block;
+  line-height: 1.1;
+}
+
+.stat-card small { font-size: 11px; color: var(--muted); }
+
+.item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+
+.item.ready { border-color: #dcb48e; background: #fffaf2; }
+
+.item-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+
+.item-name { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+
+.item-price { font-family: "Songti SC", "STSong", Georgia, serif; font-size: 22px; white-space: nowrap; }
+
+.item-why { font-size: 13px; color: #5f5a50; line-height: 1.6; margin: 10px 0; white-space: pre-wrap; }
+
+.countdown {
+  font-size: 13px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  margin: 8px 0 12px;
+}
+
+.countdown.ready { color: var(--sage); font-weight: 600; }
+
+.item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.archive {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 2px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+}
+
+.archive:last-child { border-bottom: 0; }
+
+.archive .tag { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: var(--sage-soft); color: #41604f; }
+
+.archive .tag.bought { background: #f2e4d8; color: #8c5a3c; }
+
+.report-line { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+
+@media (max-width: 420px) {
+  .stat-card span { font-size: 22px; }
+}

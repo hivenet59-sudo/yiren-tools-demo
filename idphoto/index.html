@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>证件照排版 · 自己排一张打印</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">ID PHOTO SHEET</div>
+        <h1>证件照排版</h1>
+        <p class="sub">上传一张纯色背景照片，裁成标准尺寸，<br>自动排进 6 寸相纸，拿去打印店直接印。</p>
+      </div>
+      <button class="pro-link" id="proBtn">解锁 Pro</button>
+    </header>
+
+    <section class="card">
+      <h2>1. 上传照片</h2>
+      <label class="file-drop" for="photoFile">
+        <strong>点击选择照片</strong>
+        <span class="tiny">建议正面、纯色背景、光线均匀；照片只在本地处理</span>
+      </label>
+      <input type="file" id="photoFile" accept="image/*" hidden>
+    </section>
+
+    <section class="card hide" id="editor">
+      <h2>2. 调整</h2>
+      <div class="editor-row">
+        <div class="preview-wrap"><canvas id="preview" width="300" height="420"></canvas></div>
+        <div class="grow">
+          <label class="field"><span>尺寸</span>
+            <select id="spec">
+              <option value="1寸">1 寸 · 25×35mm</option>
+              <option value="2寸" data-pro="1">2 寸 · 35×49mm（Pro）</option>
+              <option value="小2寸" data-pro="1">小 2 寸 · 33×48mm（Pro）</option>
+              <option value="签证" data-pro="1">签证 · 35×45mm（Pro）</option>
+              <option value="美签" data-pro="1">美签 · 51×51mm（Pro）</option>
+              <option value="驾照" data-pro="1">驾照 · 22×32mm（Pro）</option>
+            </select>
+          </label>
+          <label class="field"><span>缩放 <b id="zoomValue">100%</b></span><input type="range" id="zoom" min="80" max="260" value="100"></label>
+          <label class="field"><span>左右</span><input type="range" id="offsetX" min="-100" max="100" value="0"></label>
+          <label class="field"><span>上下</span><input type="range" id="offsetY" min="-100" max="100" value="0"></label>
+        </div>
+      </div>
+      <p class="tiny" id="specNote">成品像素按 300dpi 计算。</p>
+      <div class="row wrap" style="margin-top:10px">
+        <button class="btn small sage" id="downloadSingle">下载单张</button>
+        <button class="btn small ghost" id="downloadSheet">下载 6 寸排版（Pro）</button>
+        <span class="tiny" id="sheetInfo"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>打印小贴士</h2>
+      <p class="tiny">把排版图发给打印店，说明「6 寸相纸、实际尺寸 152×102mm、不要缩放」；<br>
+        普通照片纸即可。证件照背景无法在这里替换，请用纯色背景原片。</p>
+    </section>
+
+    <p class="footer">
+      仅做尺寸裁剪与排版，不伪造证件，也不改变人物特征。<br>
+      不同机构对证件照要求不同，请以办理方说明为准。
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>证件照排版 Pro</h2>
+      <p class="muted">2 寸/签证/美签等尺寸、6 寸排版打印。9.9 元买断，不续费。</p>
+      <input type="text" id="licenseInput" placeholder="IDPHOTO-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

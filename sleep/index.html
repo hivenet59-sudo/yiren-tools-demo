@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>睡前混音 · 自己调一个安静的房间</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">NIGHT MIXER</div>
+        <h1>睡前混音</h1>
+        <p class="sub">雨声、棕噪音、风扇、海浪和一层暖 pad。<br>自己调音量，设一个定时，慢慢睡着。</p>
+      </div>
+      <button class="pro-link" id="proBtn">解锁 Pro</button>
+    </header>
+
+    <section class="card player-card">
+      <div class="row between">
+        <div>
+          <div class="tiny" id="statusText">还没开始</div>
+          <div class="clock" id="clock">00:00</div>
+        </div>
+        <button class="play-btn" id="playBtn" aria-label="播放/暂停">▶</button>
+      </div>
+      <div class="row wrap" style="margin-top:14px">
+        <span class="tiny">定时</span>
+        <button class="chip" data-timer="15">15 分</button>
+        <button class="chip" data-timer="30">30 分</button>
+        <button class="chip" data-timer="60">60 分</button>
+        <button class="chip" data-timer="120" data-pro="1">2 小时</button>
+        <button class="chip" data-timer="480" data-pro="1">整夜</button>
+      </div>
+      <p class="tiny" id="timerHint" style="margin-top:8px">默认不定时；Pro 可设 2 小时 / 整夜。</p>
+    </section>
+
+    <section class="card">
+      <h2>声音分层</h2>
+      <div id="layers"></div>
+      <div class="locked hide" id="layerLocked">海浪和暖 pad 是 Pro 层。9.9 元买断，附赠整夜定时和混音保存。</div>
+    </section>
+
+    <section class="card">
+      <h2>我的混音</h2>
+      <div class="row">
+        <input type="text" id="mixName" placeholder="给这个组合起个名字" maxlength="20" class="grow">
+        <button class="btn small sage" id="saveMixBtn">保存</button>
+      </div>
+      <div id="mixList" style="margin-top:10px"></div>
+      <div class="locked hide" id="mixLocked">保存混音是 Pro 功能。</div>
+    </section>
+
+    <section class="card">
+      <h2>最近 7 晚</h2>
+      <div class="sleep-bars" id="sleepBars"></div>
+      <p class="tiny" id="sleepSummary">还没有记录。点播放开始，停止后自动记一次。</p>
+    </section>
+
+    <p class="footer">
+      白噪音是自我调节工具，不能治疗失眠。<br>
+      如果长期睡不好，请咨询医生。音量请保持在舒适范围。
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>睡前混音 Pro</h2>
+      <p class="muted">解锁海浪、暖 pad、整夜定时、混音保存和 7 晚睡眠记录。9.9 元买断，不续费。</p>
+      <input type="text" id="licenseInput" placeholder="SLEEP-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

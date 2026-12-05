@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>简历体检 · 投递前先过一遍</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">RESUME CHECKUP, LOCALLY</div>
+        <h1>简历体检</h1>
+        <p class="sub">粘贴简历，检查结构、量化、动词和岗位匹配。<br>不上传、不联网，内容只留在本机浏览器。</p>
+      </div>
+      <button class="pro-link" id="proBtn">解锁完整报告</button>
+    </header>
+
+    <section class="card">
+      <h2>1. 粘贴简历文字</h2>
+      <textarea id="resumeText" style="min-height:220px" placeholder="把简历内容粘贴到这里（PDF 里全选复制即可）"></textarea>
+      <div class="row" style="margin-top:10px">
+        <label class="field grow" style="margin:0"><span>目标岗位（可选）</span><input type="text" id="roleInput" placeholder="例如：跨境电商运营 / 产品经理"></label>
+      </div>
+      <label class="field" style="margin-top:10px"><span>岗位 JD（可选，匹配度更准）</span><textarea id="jdText" style="min-height:100px" placeholder="粘贴招聘 JD，用来比对关键词"></textarea></label>
+      <button class="btn primary" id="checkBtn">开始体检</button>
+    </section>
+
+    <section id="result" class="hide">
+      <div class="card score-card">
+        <div class="score-ring" id="scoreRing"><div><strong id="scoreNum">0</strong><small>分</small></div></div>
+        <div class="grow">
+          <h2 style="margin:0 0 4px" id="verdict">等待体检</h2>
+          <p class="muted" id="scoreHint"></p>
+          <div class="dims" id="dims"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>发现的问题</h2>
+        <div id="issues"></div>
+        <div class="locked hide" id="issueLocked">免费版显示最关键的 3 条；完整问题清单、逐条改写和导出报告在 Pro 里。</div>
+        <button class="btn small ghost hide" id="unlockMoreBtn" style="margin-top:10px">解锁完整报告（9.9 元）</button>
+      </div>
+
+      <div class="card hide" id="rewriteCard">
+        <h2>可以这样改</h2>
+        <p class="muted">只给句式模板，数字和事实要你自己填，不替你编经历。</p>
+        <div id="rewrites"></div>
+      </div>
+
+      <div class="card hide" id="exportCard">
+        <h2>导出报告</h2>
+        <p class="muted">复制后可以发给朋友帮看，或存进备忘录。</p>
+        <button class="btn small ghost" id="copyReportBtn">复制完整报告</button>
+      </div>
+    </section>
+
+    <p class="footer">
+      简历体检是规则检查，不是招聘方筛选标准。<br>
+      所有文字只在本地处理，不会上传到任何服务器。
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>简历体检 Pro</h2>
+      <p class="muted">完整问题清单、逐条改写模板、可复制报告。9.9 元买断，同一台设备长期可用。</p>
+      <input type="text" id="licenseInput" placeholder="RESUME-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

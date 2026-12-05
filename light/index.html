@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>随身补光 · 把屏幕变成一盏灯</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap" id="setup">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">POCKET FILL LIGHT</div>
+        <h1>随身补光</h1>
+        <p class="sub">把手机屏幕变成一盏灯。<br>选色温、调亮度、加构图线，自拍/视频会议都够用。</p>
+      </div>
+      <button class="pro-link" id="proBtn">解锁 Pro</button>
+    </header>
+
+    <section class="card">
+      <h2>颜色</h2>
+      <div class="swatches" id="swatches"></div>
+      <label class="field" style="margin-top:14px"><span>亮度 <b id="brightnessValue">100%</b></span>
+        <input type="range" id="brightness" min="35" max="100" value="100">
+      </label>
+      <label class="field"><span>定时关闭</span>
+        <select id="timer">
+          <option value="0">不关闭</option>
+          <option value="3">3 秒</option>
+          <option value="10">10 秒</option>
+          <option value="30">30 秒</option>
+          <option value="60" data-pro="1">1 分钟（Pro）</option>
+          <option value="300" data-pro="1">5 分钟（Pro）</option>
+        </select>
+      </label>
+      <div class="row wrap">
+        <button class="btn small ghost active" id="gridBtn">构图线</button>
+        <button class="btn small ghost" id="cameraBtn">前置预览（Pro）</button>
+      </div>
+    </section>
+
+    <button class="btn primary" id="startBtn">打开补光</button>
+    <p class="footer">
+      屏幕亮度有限，暗环境里请把手机亮度调高。<br>
+      不要直视强光，也不要长时间贴着孩子/宠物使用。
+    </p>
+  </div>
+
+  <div class="stage hide" id="stage">
+    <video id="camera" class="hide" playsinline muted></video>
+    <div class="light" id="light"></div>
+    <div class="grid hide" id="grid"></div>
+    <div class="countdown hide" id="countdown">10</div>
+    <div class="stage-controls" id="stageControls">
+      <span class="tiny" id="stageHint">点屏幕隐藏控件 · 再点显示</span>
+      <button class="btn small ghost" id="closeStage">关闭</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>随身补光 Pro</h2>
+      <p class="muted">前置摄像头预览、自定义颜色、更多定时。6.9 元买断，不续费。</p>
+      <input type="text" id="licenseInput" placeholder="LIGHT-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

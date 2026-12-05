@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>闲置发布卡 · 拍好照，一键出图</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">SECOND-HAND CARD</div>
+        <h1>闲置发布卡</h1>
+        <p class="sub">宝宝长大了，东西还很好。<br>填几行信息，生成一张能直接发的转让卡。</p>
+      </div>
+      <button class="pro-link" id="proBtn">解锁 Pro</button>
+    </header>
+
+    <div class="layout">
+      <div>
+        <section class="card">
+          <div class="row between">
+            <h2 style="margin:0">实物照片</h2>
+            <span class="tiny" id="photoHint">免费 1 张</span>
+          </div>
+          <label class="upload" id="uploadBox">
+            <input type="file" id="photoInput" accept="image/*" multiple hidden>
+            <span id="uploadText">点这里选照片（建议白天自然光）</span>
+          </label>
+          <div class="thumbs" id="thumbs"></div>
+        </section>
+
+        <section class="card">
+          <h2>物品信息</h2>
+          <label class="field"><span>物品名称</span><input id="title" maxlength="24" placeholder="例如：婴儿推车 轻便可折叠"></label>
+          <div class="row" style="margin-top:9px">
+            <label class="field grow" style="margin:0"><span>品牌（可选）</span><input id="brand" maxlength="14" placeholder="品牌"></label>
+            <label class="field" style="margin:0;max-width:112px"><span>适用月龄</span><input id="age" maxlength="10" placeholder="0-6月"></label>
+          </div>
+          <div class="row" style="margin-top:9px">
+            <label class="field" style="margin:0"><span>成色</span>
+              <select id="condition">
+                <option>几乎全新</option>
+                <option>九成新</option>
+                <option>八成新</option>
+                <option>有使用痕迹</option>
+              </select>
+            </label>
+            <label class="field grow" style="margin:0"><span>所在区域</span><input id="location" maxlength="14" placeholder="例如：朝阳区"></label>
+          </div>
+          <div class="row" style="margin-top:9px">
+            <label class="field grow" style="margin:0"><span>转让价 ¥</span><input id="price" type="number" min="0" max="99999" placeholder="0"></label>
+            <label class="field grow" style="margin:0"><span>原价 ¥（可选）</span><input id="original" type="number" min="0" max="99999" placeholder="0"></label>
+            <label class="field" style="margin:0"><span>交付</span>
+              <select id="delivery"><option>同城自提</option><option>可快递</option><option>都可</option></select>
+            </label>
+          </div>
+          <label class="field" style="margin-top:9px"><span>一句说明（可选）</span><input id="note" maxlength="40" placeholder="例如：买重了，只拆封没用过"></label>
+        </section>
+
+        <section class="card">
+          <h2>发布文案</h2>
+          <div class="copy-box" id="listingText"></div>
+          <div class="row wrap" style="margin-top:10px">
+            <button class="btn small ghost" id="copyBtn">复制文案</button>
+            <button class="btn small primary" id="downloadBtn">下载卡片</button>
+          </div>
+          <div class="locked hide" id="proLocked">免费版单张照片、带角标；Pro 可拼 2–4 张、去角标。</div>
+        </section>
+      </div>
+
+      <div class="preview-col">
+        <div class="preview-card">
+          <canvas id="canvas" width="1080" height="1440"></canvas>
+        </div>
+        <p class="tiny" style="text-align:center">卡片比例 3:4，适合闲鱼/朋友圈/同城群。</p>
+      </div>
+    </div>
+
+    <p class="footer">
+      成色与价格由你填写，请如实描述瑕疵。<br>
+      建议同城当面验货，注意个人信息安全。
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>闲置发布卡 Pro</h2>
+      <p class="muted">2–4 张照片拼图、去掉免费角标。9.9 元买断，不续费。</p>
+      <input type="text" id="licenseInput" placeholder="IDLE-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

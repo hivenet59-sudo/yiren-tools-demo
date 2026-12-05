@@ -1,0 +1,27 @@
+.file-drop {
+  display: block;
+  border: 1px dashed #d8cdb8;
+  background: #fcf8f0;
+  border-radius: 14px;
+  padding: 24px 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.file-drop strong { display: block; font-size: 15px; margin-bottom: 4px; }
+
+.editor-row { display: flex; gap: 16px; align-items: flex-start; }
+
+.preview-wrap {
+  background: repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+  border-radius: 12px;
+  padding: 8px;
+  border: 1px solid var(--line);
+}
+
+#preview { display: block; width: 180px; height: 252px; }
+
+@media (max-width: 520px) {
+  .editor-row { flex-direction: column; }
+  #preview { width: 100%; max-width: 240px; height: auto; margin: 0 auto; }
+}

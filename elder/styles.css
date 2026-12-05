@@ -1,0 +1,107 @@
+body { font-size: 18px; }
+
+h1 { font-size: 34px; }
+
+.sub { font-size: 16px; }
+
+.card h2 { font-size: 20px; }
+
+.big-note { font-size: 15px; color: var(--muted); line-height: 1.7; margin: 8px 0 0; }
+
+.checkin-card { background: linear-gradient(150deg, #fffaf2, #f7eadb); }
+
+.checkin-status {
+  font-size: 20px;
+  color: var(--sage);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.huge-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 20px;
+  background: var(--sage);
+  color: #f6fbf7;
+  font-size: 28px;
+  padding: 24px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(111, 139, 122, .28);
+}
+
+.huge-btn:disabled { opacity: .55; box-shadow: none; }
+
+.med-list { margin-top: 10px; }
+
+.med {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.med:first-child { border-top: 0; }
+
+.med .time-tag {
+  background: var(--accent-soft);
+  color: #8c4526;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.med .info { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+
+.med .name { font-size: 19px; font-weight: 600; display: block; }
+
+.med .dose { font-size: 14px; color: var(--muted); display: block; }
+
+.med button {
+  border: 1px solid var(--line);
+  background: #fffdf8;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.med.done button { background: var(--sage-soft); color: #41604f; border-color: #c9d9cf; }
+
+.empty { font-size: 15px; color: var(--muted); padding: 12px 0; }
+
+.contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px dashed var(--line);
+  font-size: 18px;
+}
+
+.contact:first-child { border-top: 0; }
+
+.contact a {
+  color: var(--sage);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.history { margin-top: 8px; }
+
+.history .row-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px dashed var(--line);
+  font-size: 16px;
+}
+
+.history .row-item:first-child { border-top: 0; }
+
+input[type="text"], select { font-size: 17px; padding: 13px; }
+
+.btn { font-size: 16px; padding: 13px 16px; }

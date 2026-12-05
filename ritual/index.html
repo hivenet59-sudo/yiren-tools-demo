@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三十秒仪式 · 敲一下，缓一缓</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">A THIRTY-SECOND RITUAL</div>
+        <h1>三十秒仪式</h1>
+        <p class="sub">敲一下木鱼、捏一个泡泡、做一轮呼吸。<br>不解决问题，只把这一分钟还给你。</p>
+      </div>
+      <button class="pro-link" id="proBtn">解锁 Pro</button>
+    </header>
+
+    <nav class="tabs">
+      <button data-tab="fish" class="active">木鱼</button>
+      <button data-tab="bubble">泡泡</button>
+      <button data-tab="breath">呼吸</button>
+      <button data-tab="wish">许愿</button>
+    </nav>
+
+    <section id="panel-fish">
+      <div class="card center">
+        <div class="big-count"><span id="meritCount">0</span><small> 功德</small></div>
+        <button class="fish-btn" id="fishBtn" aria-label="敲木鱼">
+          <span class="fish-body">木</span>
+        </button>
+        <p class="tiny" id="fishHint">点一下，功德 +1。别问有什么用，问就是缓一缓。</p>
+        <div class="row" style="justify-content:center;margin-top:14px">
+          <button class="btn small ghost" id="autoBtn">自动敲（Pro）</button>
+          <button class="btn small ghost" id="resetFishBtn">清零</button>
+        </div>
+        <div class="locked hide" id="autoLocked">自动敲、音色切换和历史累计是 Pro 功能。</div>
+      </div>
+    </section>
+
+    <section id="panel-bubble" class="hide">
+      <div class="card">
+        <div class="row between">
+          <h2 style="margin:0">捏泡泡</h2>
+          <span class="tiny" id="bubbleLeft">还剩 48 个</span>
+        </div>
+        <div class="bubble-grid" id="bubbleGrid"></div>
+        <button class="btn small ghost" id="resetBubbles" style="margin-top:12px">重新铺一张</button>
+      </div>
+    </section>
+
+    <section id="panel-breath" class="hide">
+      <div class="card center">
+        <h2 id="breathTitle">4-7-8 呼吸</h2>
+        <div class="breath-stage">
+          <div class="breath-circle" id="breathCircle"><span id="breathPhase">准备</span></div>
+        </div>
+        <p class="tiny" id="breathHint">吸气 4 秒 · 屏息 7 秒 · 呼气 8 秒</p>
+        <div class="row" style="justify-content:center;margin-top:14px">
+          <button class="btn small ghost" id="breathStart">开始</button>
+          <select id="breathPattern" style="width:auto">
+            <option value="478">4-7-8</option>
+            <option value="box" data-pro="1">4-4-4-4 方块（Pro）</option>
+            <option value="426" data-pro="1">4-2-6 放松（Pro）</option>
+          </select>
+        </div>
+        <p class="tiny" id="breathCount">已完成 0 轮</p>
+      </div>
+    </section>
+
+    <section id="panel-wish" class="hide">
+      <div class="card">
+        <h2>把愿望放在这里</h2>
+        <textarea id="wishText" maxlength="120" placeholder="写一句最近想实现的事。不用给谁看。"></textarea>
+        <button class="btn primary" id="wishBtn" style="margin-top:10px">挂上去</button>
+        <div class="locked hide" id="wishLocked">免费版保留 3 个愿望；Pro 不限，并且可以回看全部。</div>
+      </div>
+      <div class="card">
+        <h2>愿望墙</h2>
+        <div id="wishList"></div>
+      </div>
+    </section>
+
+    <p class="footer">
+      这是一个轻量的情绪缓冲小工具，不提供心理治疗。<br>
+      如果最近持续难受，请找可信任的人聊一聊，或联系专业帮助。
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>三十秒仪式 Pro</h2>
+      <p class="muted">自动木鱼、更多呼吸节奏、无限愿望墙和历史累计。6.9 元买断，不续费。</p>
+      <input type="text" id="licenseInput" placeholder="RITUAL-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>今天去哪 · 把收藏变成一条路线</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">ONE PLACE AT A TIME</div>
+        <h1>今天去哪</h1>
+        <p class="sub">把小红书收藏的地点记在这里。<br>周末不想做攻略时，随机抽一个就出门。</p>
+      </div>
+      <button class="pro-link" id="proBtn">解锁 Pro</button>
+    </header>
+
+    <section class="card pick-card">
+      <div class="row between">
+        <div>
+          <span class="tiny">今天抽一个</span>
+          <div class="pick-name" id="pickName">还没抽</div>
+          <div class="tiny" id="pickMeta">点下面的按钮，从没去过的地方里抽</div>
+        </div>
+        <button class="pick-btn" id="pickBtn">抽</button>
+      </div>
+      <div class="row wrap" style="margin-top:12px">
+        <span class="tiny">筛选</span>
+        <div class="chips" id="tagFilter"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>添加地点</h2>
+      <div class="row">
+        <input type="text" id="placeName" placeholder="地点名，例如：某某咖啡" class="grow">
+        <input type="text" id="placeArea" placeholder="区域" style="max-width:110px">
+      </div>
+      <div class="row" style="margin-top:9px">
+        <select id="placeTag" style="max-width:120px">
+          <option>咖啡</option><option>书店</option><option>公园</option><option>展馆</option><option>街道</option><option>餐厅</option><option>其他</option>
+        </select>
+        <input type="text" id="placeNote" placeholder="一句备注（可选）" class="grow">
+      </div>
+      <button class="btn primary" id="addPlaceBtn" style="margin-top:10px">记下来</button>
+      <div class="locked hide" id="placeLocked">免费版最多 10 个地点；Pro 不限，并能导出清单。</div>
+    </section>
+
+    <section>
+      <div class="row between" style="margin:4px 2px 10px">
+        <h2 style="margin:0;font-size:15px">我的清单</h2>
+        <span class="row"><span class="tiny" id="countHint"></span><button class="btn small ghost" id="exportBtn">导出</button></span>
+      </div>
+      <div id="placeList"></div>
+    </section>
+
+    <div class="card hide" id="shareCard">
+      <h2>分享这张卡</h2>
+      <div class="share-preview" id="sharePreview"></div>
+      <button class="btn small ghost" id="copyShareBtn" style="margin-top:10px">复制文案</button>
+    </div>
+
+    <p class="footer">
+      地点信息由你自己记录，营业时间/预约规则请出发前再确认。<br>
+      去不了也没关系，清单不会催你。
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>今天去哪 Pro</h2>
+      <p class="muted">无限地点、导出清单、按标签随机不重复。9.9 元买断，不续费。</p>
+      <input type="text" id="licenseInput" placeholder="CITY-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

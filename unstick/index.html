@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>先做两分钟 · 把卡住的事拆开</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">START WITH TWO MINUTES</div>
+        <h1>先做两分钟</h1>
+        <p class="sub">不是缺待办清单，是事情太模糊、启动太难。<br>写一句话，拆成三步，第一步两分钟内能做完。</p>
+      </div>
+      <button class="pro-link" id="proBtn">解锁 Pro</button>
+    </header>
+
+    <section class="card">
+      <h2>现在卡在哪件事上</h2>
+      <textarea id="taskInput" maxlength="120" placeholder="例如：论文开题报告一直没动 / 房间乱得不想收拾 / 该给房东打电话但拖着"></textarea>
+      <button class="btn primary" id="splitBtn" style="margin-top:10px">拆成 3 步</button>
+      <p class="tiny" id="quotaHint" style="margin-top:8px"></p>
+    </section>
+
+    <section class="card hide" id="planCard">
+      <div class="row between">
+        <h2 style="margin:0" id="planTitle">你的三步</h2>
+        <span class="pill" id="planType">任务</span>
+      </div>
+      <div id="steps" style="margin-top:12px"></div>
+      <button class="btn primary" id="startStepBtn" style="margin-top:12px">开始第一步（2 分钟）</button>
+      <div class="timer-box hide" id="timerBox">
+        <div class="timer-num" id="timerNum">02:00</div>
+        <button class="btn small ghost" id="timerStopBtn">先停一下</button>
+      </div>
+      <p class="tiny" id="stepHint" style="margin-top:8px">两分钟只要求「开始」，不要求「做完」。</p>
+    </section>
+
+    <section style="margin-top:20px">
+      <div class="row between" style="margin:4px 2px 10px">
+        <h2 style="margin:0;font-size:15px">进行中的计划</h2>
+        <span class="tiny" id="planCount"></span>
+      </div>
+      <div id="planList"></div>
+    </section>
+
+    <p class="footer">
+      拆解建议来自通用模板，不替代专业的时间管理或心理支持。<br>
+      如果长期无法启动、影响到生活，值得找医生或咨询师聊聊。
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>先做两分钟 Pro</h2>
+      <p class="muted">无限拆解、保存全部计划、更多场景模板。19.9 元买断，不续费。</p>
+      <input type="text" id="licenseInput" placeholder="UNSTICK-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

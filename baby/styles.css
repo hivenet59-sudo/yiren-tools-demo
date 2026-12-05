@@ -1,0 +1,85 @@
+.name-input {
+  border: 0;
+  border-bottom: 1px dashed var(--line);
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  padding: 2px 0 4px;
+  max-width: 150px;
+  margin-top: 4px;
+}
+
+.name-input:focus { outline: none; border-color: var(--accent); }
+
+.timer-card { background: linear-gradient(150deg, #fffaf2, #f3ecdf); }
+
+.timer {
+  font-family: "Georgia", "Songti SC", serif;
+  font-size: 54px;
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 10px 0 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer.running { color: var(--accent); }
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 8px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.stat b { display: block; font-size: 20px; font-weight: 600; }
+
+.stat b small { font-size: 10px; color: var(--muted); margin-left: 2px; }
+
+.stat span { font-size: 10px; color: var(--muted); }
+
+.divider { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+
+.event {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 13px;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+
+.event .icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  background: var(--sage-soft);
+  flex-shrink: 0;
+}
+
+.event .body { flex: 1; font-size: 13px; }
+
+.event .time { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+.event .del { border: 0; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; }
+
+.day-label { font-size: 11px; color: var(--muted); margin: 12px 2px 6px; }
+
+@media (max-width: 420px) {
+  .summary { grid-template-columns: repeat(2, 1fr); }
+  .timer { font-size: 46px; }
+}

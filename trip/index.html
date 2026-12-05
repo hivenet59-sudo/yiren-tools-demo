@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>攻略变行程 · 粘贴一段文字就能排</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">NOTES TO ITINERARY</div>
+        <h1>攻略变行程</h1>
+        <p class="sub">把小红书/备忘录里的攻略粘进来，<br>自动提取地点，按天排好，导出就能用。</p>
+      </div>
+      <button class="pro-link" id="proBtn">解锁 Pro</button>
+    </header>
+
+    <section class="card">
+      <h2>1. 粘贴攻略</h2>
+      <textarea id="notes" style="min-height:160px" placeholder="例如：
+Day1 先去某某公园，下午逛某某街
+- 某某咖啡（推荐下午去）
+- 某某书店
+晚上去某某夜市"></textarea>
+      <button class="btn primary" id="parseBtn" style="margin-top:10px">提取地点</button>
+      <p class="tiny" id="parseHint" style="margin-top:6px">只提取看得懂的行；识别不了可以手动添加。</p>
+    </section>
+
+    <section class="card hide" id="spotsCard">
+      <div class="row between">
+        <h2 style="margin:0">2. 排进每天</h2>
+        <span class="tiny" id="spotCount"></span>
+      </div>
+      <div id="spots" style="margin-top:8px"></div>
+      <div class="row" style="margin-top:10px">
+        <input type="text" id="manualSpot" placeholder="手动添加一个地点" class="grow">
+        <select id="manualDay" style="width:90px"></select>
+        <button class="btn small sage" id="addSpotBtn">添加</button>
+      </div>
+      <div class="locked hide" id="spotLocked">免费版最多 8 个地点、3 天；Pro 不限。</div>
+    </section>
+
+    <section class="card">
+      <h2>3. 生成行程</h2>
+      <div class="row wrap">
+        <label class="field" style="margin:0"><span>天数</span>
+          <select id="days">
+            <option value="1">1 天</option>
+            <option value="2">2 天</option>
+            <option value="3">3 天</option>
+            <option value="4" data-pro="1">4 天（Pro）</option>
+            <option value="5" data-pro="1">5 天（Pro）</option>
+            <option value="7" data-pro="1">7 天（Pro）</option>
+          </select>
+        </label>
+        <label class="field grow" style="margin:0"><span>目的地（可选）</span><input type="text" id="city" placeholder="例如：泉州"></label>
+        <button class="btn small sage" id="buildBtn" style="margin-top:18px">生成</button>
+      </div>
+      <div class="itinerary hide" id="itinerary"></div>
+      <div class="row wrap hide" id="exportRow" style="margin-top:10px">
+        <button class="btn small ghost" id="copyBtn">复制行程</button>
+        <button class="btn small ghost" id="downloadBtn">下载 txt</button>
+      </div>
+    </section>
+
+    <p class="footer">
+      地点和顺序来自你粘贴的文字，不保证营业时间/交通实时准确。<br>
+      出发前请再核对开放时间与预约规则。
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>攻略变行程 Pro</h2>
+      <p class="muted">无限地点、最多 7 天、导出 txt。19.9 元买断，不续费。</p>
+      <input type="text" id="licenseInput" placeholder="TRIP-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

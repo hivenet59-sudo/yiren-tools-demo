@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>老板键 · 一秒切回工作界面</title>
+  <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap" id="setup">
+    <header class="row between" style="align-items:flex-start">
+      <div>
+        <div class="kicker">ONE KEY BACK TO WORK</div>
+        <h1>老板键</h1>
+        <p class="sub">播放你自己的视频或课程，按一下快捷键，<br>立刻切回一张看起来很忙的表格。内容不上传。</p>
+      </div>
+      <button class="pro-link" id="proBtn">解锁 Pro</button>
+    </header>
+
+    <section class="card">
+      <h2>1. 选择视频</h2>
+      <label class="file-drop" for="videoFile">
+        <strong>点击选择本地视频</strong>
+        <span class="tiny">mp4 / webm / mkv 等浏览器支持的格式 · 只在本地播放</span>
+      </label>
+      <input type="file" id="videoFile" accept="video/*" hidden>
+      <p class="tiny" id="fileHint" style="margin-top:8px">尚未选择视频。</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 选择伪装界面</h2>
+      <div class="chips" id="screens"></div>
+      <div class="locked hide" id="screenLocked">Word / 代码 / 邮件伪装是 Pro 功能，Excel 免费。</div>
+    </section>
+
+    <section class="card">
+      <h2>3. 快捷键</h2>
+      <div class="row between">
+        <div>
+          <div class="key-hint" id="keyHint">Esc</div>
+          <p class="tiny">再按一次切回视频。鼠标移出窗口也会自动切换。</p>
+        </div>
+        <button class="btn small ghost" id="customKeyBtn">自定义（Pro）</button>
+      </div>
+    </section>
+
+    <button class="btn primary" id="startBtn">进入摸鱼模式</button>
+    <p class="footer">
+      请遵守公司设备与网络规定。本工具不提供或聚合任何视频内容，<br>
+      仅对你自己有权观看的本地视频做一层界面遮挡。
+    </p>
+  </div>
+
+  <div class="stage hide" id="stage">
+    <video id="video" playsinline></video>
+    <div class="fake hide" id="fake"></div>
+    <button class="restore" id="restoreBtn" title="切回视频">•••</button>
+    <button class="exit" id="exitBtn" title="退出摸鱼模式">退出</button>
+    <div class="stage-tip" id="stageTip">按 Esc 切回工作界面</div>
+  </div>
+
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h2>老板键 Pro</h2>
+      <p class="muted">Word / 代码 / 邮件三种伪装界面、自定义快捷键。9.9 元买断，不续费。</p>
+      <input type="text" id="licenseInput" placeholder="BOSS-XXXX-XXXXXXXX" style="margin-top:12px">
+      <button class="btn primary" id="activateBtn" style="margin-top:12px">激活</button>
+      <button class="btn small ghost" id="closeProBtn" style="width:100%;margin-top:8px">稍后再说</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../shared/license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
